@@ -14,7 +14,7 @@
 
 `stream-sorting` is a streaming sort plus a suite of operations on sorted object-mode [Readable](https://nodejs.org/api/stream.html#stream_readable_streams) streams. The headline operation is a **disk-backed external merge sort** designed to sort a billion records on a laptop without OOMing. On top of the sort, the package builds key-based join, set operations (union / intersection / difference), and k-way sorted merge.
 
-Scope of the package: anything that **requires or preserves sortedness**. Combinators that know nothing about sortedness live in [`stream-join`](https://www.npmjs.com/package/stream-join); 1→N split / route / filter lives in [`stream-fork`](https://www.npmjs.com/package/stream-fork). Built on [`stream-chain`](https://www.npmjs.com/package/stream-chain) and [`stream-join`](https://www.npmjs.com/package/stream-join) — its only runtime dependencies. Distributed under the New BSD license.
+Scope of the package: anything that **requires or preserves sortedness**. Combinators that know nothing about sortedness live in [`stream-join`](https://www.npmjs.com/package/stream-join); 1→N split / route / filter lives in [`stream-fork`](https://www.npmjs.com/package/stream-fork). Built on [`stream-chain`](https://www.npmjs.com/package/stream-chain) and [`stream-join`](https://www.npmjs.com/package/stream-join) — its only runtime dependencies. **Node-only** (server / CLI); browsers are out of scope. ESM only. Distributed under the New BSD license.
 
 # Status
 
