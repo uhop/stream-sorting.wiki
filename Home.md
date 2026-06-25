@@ -18,7 +18,7 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 
 # Status
 
-**Early development.** The object-stream [wrapper protocol](./ObjectStreamWrapper) and both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)) are implemented. The sorted-stream operations below are still planned.
+**Early development.** The object-stream [wrapper protocol](./ObjectStreamWrapper), both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)), and the [join](./join) family ([join](./join), [leftJoin](./leftJoin), [fullJoin](./fullJoin)) are implemented. The remaining sorted-stream operations below are still planned.
 
 # Documentation
 
@@ -33,13 +33,20 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 - [MemoryWrapper](./MemoryWrapper) &mdash; in-memory wrapper for tests, small data, and benchmarks.
 - [LocalFileWrapper](./LocalFileWrapper) &mdash; local-file wrapper (line-delimited; JSON by default).
 
+## Joins
+
+- [join](./join) &mdash; inner join of two or more sorted streams by key (Cartesian product on equal keys; per-input `optional` for outer shapes).
+- [leftJoin](./leftJoin) &mdash; left outer join; the first input is required, the rest null-filled.
+- [fullJoin](./fullJoin) &mdash; full outer join; a row emits for any key on any side.
+
 ## Sorted-stream operations (planned)
 
-- [mergeJoin / joinBy](./mergeJoin) &mdash; SQL-style key-based join of two sorted streams (inner / left / right / full).
+- [matching](./matching) / [unmatched](./unmatched) &mdash; filters: rows of the primary stream whose key is present / absent in the other.
+- [aggregate](./aggregate) &mdash; fold child streams under a master (or a key-derived group) by key; SQL-style group/aggregate.
 - [union](./union) &mdash; sorted merge with cross-stream deduplication.
 - [intersection](./intersection) &mdash; values present in all input streams.
 - [difference](./difference) &mdash; values in one stream not present in the others.
-- [mergeSorted](./mergeSorted) &mdash; k-way sorted merge without deduplication; the suite's foundational op.
+- [merge](./merge) &mdash; k-way sorted merge without deduplication; the suite's foundational op.
 
 ## Other
 
