@@ -18,13 +18,23 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 
 # Status
 
-**Scaffold phase.** The repo layout and conventions are in place; component implementations land incrementally. The pages below describe the intended API surface.
+**Early development.** The object-stream [wrapper protocol](./ObjectStreamWrapper) and both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)) are implemented. The sorted-stream operations below are still planned.
 
 # Documentation
 
-## Main components (planned)
+## Sorting
 
-- [sort](./sort) &mdash; disk-backed external merge sort. The headline operation.
+- [sort](./sort) &mdash; disk-backed external (k-way) merge sort. The headline operation.
+- [polyphaseSort](./polyphaseSort) &mdash; polyphase merge sort; fixed file budget, for bounded or heterogeneous storage.
+
+## Storage
+
+- [ObjectStreamWrapper](./ObjectStreamWrapper) &mdash; the storage abstraction the algorithms read and write through (also documents `ItemWriter` and `consume`).
+- [MemoryWrapper](./MemoryWrapper) &mdash; in-memory wrapper for tests, small data, and benchmarks.
+- [LocalFileWrapper](./LocalFileWrapper) &mdash; local-file wrapper (line-delimited; JSON by default).
+
+## Sorted-stream operations (planned)
+
 - [mergeJoin / joinBy](./mergeJoin) &mdash; SQL-style key-based join of two sorted streams (inner / left / right / full).
 - [union](./union) &mdash; sorted merge with cross-stream deduplication.
 - [intersection](./intersection) &mdash; values present in all input streams.
