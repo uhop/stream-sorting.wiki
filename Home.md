@@ -33,16 +33,16 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 - [MemoryWrapper](./MemoryWrapper) &mdash; in-memory wrapper for tests, small data, and benchmarks.
 - [LocalFileWrapper](./LocalFileWrapper) &mdash; local-file wrapper (line-delimited; JSON by default).
 
-## Joins
+## Joins and aggregation
 
 - [join](./join) &mdash; inner join of two or more sorted streams by key (Cartesian product on equal keys; per-input `optional` for outer shapes).
 - [leftJoin](./leftJoin) &mdash; left outer join; the first input is required, the rest null-filled.
 - [fullJoin](./fullJoin) &mdash; full outer join; a row emits for any key on any side.
+- [aggregate](./aggregate) &mdash; fold child streams under a master (or a key-derived group) by key; SQL-style group/aggregate.
 
 ## Sorted-stream operations (planned)
 
 - [matching](./matching) / [unmatched](./unmatched) &mdash; filters: rows of the primary stream whose key is present / absent in the other.
-- [aggregate](./aggregate) &mdash; fold child streams under a master (or a key-derived group) by key; SQL-style group/aggregate.
 - [union](./union) &mdash; sorted merge with cross-stream deduplication.
 - [intersection](./intersection) &mdash; values present in all input streams.
 - [difference](./difference) &mdash; values in one stream not present in the others.
