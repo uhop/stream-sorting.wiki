@@ -26,6 +26,7 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 
 - [sort](./sort) &mdash; disk-backed external (k-way) merge sort. The headline operation.
 - [polyphaseSort](./polyphaseSort) &mdash; polyphase merge sort; fixed file budget, for bounded or heterogeneous storage.
+- [sortJsonl](./sortJsonl) &mdash; text-JSONL convenience: parse lines &rarr; `sort` &rarr; stringify.
 
 ## Storage
 
