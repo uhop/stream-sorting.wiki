@@ -18,7 +18,7 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 
 # Status
 
-**Early development.** The object-stream [wrapper protocol](./ObjectStreamWrapper), both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)), and the [join](./join) family ([join](./join), [leftJoin](./leftJoin), [fullJoin](./fullJoin)) are implemented. The remaining sorted-stream operations below are still planned.
+**Early development.** All components below are implemented — the object-stream [wrapper protocol](./ObjectStreamWrapper), both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)), the [join](./join) family, [aggregate](./aggregate), the key-based filters, and the set operations. The package has not yet published its first npm release.
 
 # Documentation
 
@@ -40,13 +40,13 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 - [fullJoin](./fullJoin) &mdash; full outer join; a row emits for any key on any side.
 - [aggregate](./aggregate) &mdash; fold child streams under a master (or a key-derived group) by key; SQL-style group/aggregate.
 
-## Sorted-stream operations (planned)
+## Filters and set operations
 
-- [matching](./matching) / [unmatched](./unmatched) &mdash; filters: rows of the primary stream whose key is present / absent in the other.
+- [matching](./matching) / [unmatched](./unmatched) &mdash; key-based filters: rows of the primary stream whose key is present / absent in the other.
+- [merge](./merge) &mdash; k-way sorted merge, duplicates preserved; the suite's foundational op.
 - [union](./union) &mdash; sorted merge with cross-stream deduplication.
 - [intersection](./intersection) &mdash; values present in all input streams.
-- [difference](./difference) &mdash; values in one stream not present in the others.
-- [merge](./merge) &mdash; k-way sorted merge without deduplication; the suite's foundational op.
+- [difference](./difference) &mdash; values in the first stream not present in the rest.
 
 ## Other
 
