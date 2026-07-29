@@ -1,6 +1,4 @@
-<!-- markdownlint-disable first-line-heading -->
-
-# Dashboard
+# stream-sorting
 
 [![Node.js CI][node-ci-img]][node-ci-url]
 [![NPM version][npm-img]][npm-url]
@@ -19,6 +17,10 @@ Scope of the package: anything that **requires or preserves sortedness**. Combin
 # Status
 
 **Early development.** All components below are implemented — the object-stream [wrapper protocol](./ObjectStreamWrapper), both sort algorithms ([sort](./sort), [polyphaseSort](./polyphaseSort)), the [join](./join) family, [aggregate](./aggregate), the key-based filters, and the set operations. The package has not yet published its first npm release.
+
+# Search
+
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/stream-sorting)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Fstream-sorting&type=wikis).
 
 # Documentation
 
